@@ -2,7 +2,7 @@ using Stride.Core;
 using Stride.Core.Reflection;
 using System.Reflection;
 
-namespace StrideOcclusionSilhouette;
+namespace UncaughtSquirrel.StrideOcclusionSilhouette;
 
 internal class Module
 {

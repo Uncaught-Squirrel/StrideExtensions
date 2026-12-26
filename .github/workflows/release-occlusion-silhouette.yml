@@ -28,13 +28,16 @@ jobs:
           -p:Version=${{ inputs.version }}
           --output ./nupkg
 
-      # Stride's build targets can silently drop the shader files from the package.
-      - name: Verify shaders are packed
+      # Stride's build targets can silently drop the shader files from the package,
+      # and NuGet imports the .targets file into a consumer only if it is named after the package id.
+      - name: Verify shaders reach the consumer
         run: |
           unzip -l ./nupkg/*.nupkg
           unzip -l ./nupkg/*.nupkg | grep -q 'build/Effects/OcclusionSilhouetteShader.sdsl'
           unzip -l ./nupkg/*.nupkg | grep -q 'build/Effects/OcclusionSilhouetteMaterialShader.sdsl'
           unzip -l ./nupkg/*.nupkg | grep -q 'build/Effects/OcclusionSilhouetteEffect.sdfx'
+          id=$(unzip -p ./nupkg/*.nupkg '*.nuspec' | sed -n 's:.*<id>\(.*\)</id>.*:\1:p')
+          unzip -l ./nupkg/*.nupkg | grep -qF " build/$id.targets"
 
       # Trusted publishing: exchanges the job's OIDC token for a NuGet API key that is valid for one hour.
       # Needs a trusted publishing policy on nuget.org for this repository and workflow file,

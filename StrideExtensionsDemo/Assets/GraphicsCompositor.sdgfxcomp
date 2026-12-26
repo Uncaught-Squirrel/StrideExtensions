@@ -101,7 +101,7 @@ RenderFeatures:
                         d59ef45dd99e49d3af3887763d153aa7: !Stride.Rendering.Shadows.LightPointShadowMapRendererCubeMap,Stride.Rendering
                             ShadowCasterRenderStage: ref!! f22ed13d-1fbe-4a71-8405-852364b29207
             42be209952db58294c9f06c58809b8ca: !Stride.Rendering.InstancingRenderFeature,Stride.Rendering {}
-            bd521cdc2bea09482ce58b8a07e019ab*: !StrideOcclusionSilhouette.OcclusionSilhouetteRenderFeature,StrideOcclusionSilhouette
+            bd521cdc2bea09482ce58b8a07e019ab*: !UncaughtSquirrel.StrideOcclusionSilhouette.OcclusionSilhouetteRenderFeature,UncaughtSquirrel.StrideOcclusionSilhouette
                 OpaqueRenderStage: ref!! 9e034adf-f0b4-4fd5-9c83-70016490650e
                 SilhouetteRenderStage: ref!! 01fb8264-35c4-4837-a640-e6eae02e9d4e
     28e9bf54a5adbe063f59fb17acb2723e: !Stride.Rendering.Sprites.SpriteRenderFeature,Stride.Rendering
