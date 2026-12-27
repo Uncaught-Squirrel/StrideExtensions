@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request makes the older run pointless; runs on main always finish.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  # Same environment and pack command as the release workflow, so a broken package shows up before a release.
+  package:
+    name: Pack library
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.x"
+
+      - name: Build & Pack
+        run: >
+          dotnet pack StrideOcclusionSilhouette/StrideOcclusionSilhouette.csproj
+          -c Release
+          --output ./nupkg
+
+      # Stride's build targets can silently drop the shader files from the package,
+      # and NuGet imports the .targets file into a consumer only if it is named after the package id.
+      - name: Verify shaders reach the consumer
+        shell: bash
+        run: |
+          unzip -l ./nupkg/*.nupkg > contents.txt
+          cat contents.txt
+          cd StrideOcclusionSilhouette
+          find Effects -name '*.sdsl' -o -name '*.sdfx' > ../shaders.txt
+          test -s ../shaders.txt
+          while read -r shader; do
+            grep -qF "build/$shader" ../contents.txt || { echo "::error::$shader is missing from the package"; exit 1; }
+          done < ../shaders.txt
+          id=$(unzip -p ../nupkg/*.nupkg '*.nuspec' | sed -n 's:.*<id>\(.*\)</id>.*:\1:p')
+          grep -qF " build/$id.targets" ../contents.txt || { echo "::error::build/$id.targets is missing from the package"; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nupkg
+          path: nupkg/*.nupkg
+          if-no-files-found: error
+          retention-days: 7
+
+  # Needs Windows: the demo targets net10.0-windows, and its build runs Stride's asset compiler.
+  # Limit: the silhouette shaders are only parsed here (syntax errors fail the build). Stride compiles them
+  # at runtime, so errors such as an undefined variable still need a run of the demo.
+  demo:
+    name: Build demo and assets
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.x"
+
+      - name: Build solution
+        run: dotnet build StrideExtensions.slnx -c Release
