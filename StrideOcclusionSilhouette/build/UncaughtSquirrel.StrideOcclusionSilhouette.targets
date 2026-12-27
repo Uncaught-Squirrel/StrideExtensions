@@ -1,7 +1,7 @@
 <Project>
   <!--
     This file is automatically imported by NuGet into every project that references
-    GoldenBorder.StrideOcclusionSilhouette. It links the bundled SDSL/SDFX shader
+    UncaughtSquirrel.StrideOcclusionSilhouette. It links the bundled SDSL/SDFX shader
     files into the consuming project's build so that Stride's asset compiler can
     discover and compile them (resolves E1202 "mixin not in module").
 

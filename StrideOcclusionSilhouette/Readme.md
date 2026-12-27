@@ -8,7 +8,22 @@ Self-occlusion is suppressed via the stencil buffer: the entity's own pixels are
 
 ## Install
 
-Add the `GoldenBorder.StrideOcclusionSilhouette` package to your project via NuGet.
+Add the `UncaughtSquirrel.StrideOcclusionSilhouette` package to your project via NuGet.
+
+### Switching from `GoldenBorder.StrideOcclusionSilhouette`
+
+This package was published as `GoldenBorder.StrideOcclusionSilhouette` up to version 1.2.0. Version 2.0.0 renders the same as 1.2.0, only the names changed. Coming from 1.0.0 or 1.1.0, you also get the silhouettes for materials with transparency from 1.2.0, and you need Stride 4.4.
+
+1. **Replace** the package reference, don't add the new one next to the old one. Both packages contain the same shaders, so a project must not reference both.
+2. In your C# code, change the namespace `StrideOcclusionSilhouette` to `UncaughtSquirrel.StrideOcclusionSilhouette`.
+3. In every Graphics Compositor file (`.sdgfxcomp`), change the type of the render feature in a text editor. Keep everything in front of the `!` as it is. With the old type the build only warns, and the silhouettes are missing:
+
+   ```diff
+   - !StrideOcclusionSilhouette.OcclusionSilhouetteRenderFeature,StrideOcclusionSilhouette
+   + !UncaughtSquirrel.StrideOcclusionSilhouette.OcclusionSilhouetteRenderFeature,UncaughtSquirrel.StrideOcclusionSilhouette
+   ```
+
+Scenes and prefabs need no change.
 
 ## Setup
 

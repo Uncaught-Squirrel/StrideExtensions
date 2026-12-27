@@ -6,7 +6,7 @@ using Stride.Graphics;
 using Stride.Rendering;
 using System.ComponentModel;
 
-namespace StrideOcclusionSilhouette;
+namespace UncaughtSquirrel.StrideOcclusionSilhouette;
 
 /// <summary>
 /// A <see cref="SubRenderFeature"/> that renders a flat-colored silhouette of meshes wherever they are

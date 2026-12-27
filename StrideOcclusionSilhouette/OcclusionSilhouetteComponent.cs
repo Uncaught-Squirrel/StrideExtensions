@@ -2,7 +2,7 @@ using Stride.Core;
 using Stride.Core.Mathematics;
 using Stride.Engine;
 
-namespace StrideOcclusionSilhouette;
+namespace UncaughtSquirrel.StrideOcclusionSilhouette;
 
 /// <summary>
 /// Marks an entity for occlusion silhouette rendering. When the entity is occluded by other geometry,
