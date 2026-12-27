@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <StrideVersion>4.4.0</StrideVersion>
+    <StrideVersion>4.4.5</StrideVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Stride">
